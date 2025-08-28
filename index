@@ -1,0 +1,323 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEA.O.G. Stevedoring Cost Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .input-label {
+            @apply block text-sm font-medium text-gray-700;
+        }
+        .input-field {
+            @apply mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm;
+        }
+        .output-field {
+            @apply mt-1 block w-full px-3 py-2 bg-gray-100 border border-gray-200 rounded-md shadow-sm sm:text-sm text-right font-semibold;
+        }
+        .summary-label {
+            @apply text-lg font-medium text-gray-800;
+        }
+        .summary-value {
+            @apply text-lg font-bold text-indigo-600;
+        }
+        .section-title {
+            @apply text-xl font-semibold text-gray-900 border-b-2 border-indigo-500 pb-2 mb-4;
+        }
+        .help-text {
+            @apply text-xs text-gray-500 mt-1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">SEA.O.G. Stevedoring Cost Calculator- Watco Wind</h1>
+            <p class="mt-2 text-md text-gray-600">Based on WATCO Quote: WTPS-2025 AGW040 (Valid through Dec 31, 2025)</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Input Section -->
+            <div class="lg:col-span-1 bg-yellow-50 p-6 rounded-lg shadow-md border border-yellow-200">
+                <h2 class="section-title">Project Variables</h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label for="numBlades" class="input-label">Number of Blades</label>
+                        <input type="number" id="numBlades" class="input-field" value="3" oninput="calculate()">
+                    </div>
+                    <div>
+                        <label for="weightPerBlade" class="input-label">Weight per Blade (MT)</label>
+                        <input type="number" id="weightPerBlade" class="input-field" value="10.4" oninput="calculate()">
+                        <p class="help-text">1 MT = 1.10231 NT</p>
+                    </div>
+                    <div>
+                        <label for="lwh" class="input-label">Blade Dimensions (L x W x H in meters)</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="number" id="bladeL" class="input-field" value="52.644" oninput="calculate()">
+                            <input type="number" id="bladeW" class="input-field" value="3.236" oninput="calculate()">
+                            <input type="number" id="bladeH" class="input-field" value="3.325" oninput="calculate()">
+                        </div>
+                    </div>
+                     <div>
+                        <label for="vesselLOA" class="input-label">Vessel LOA (ft)</label>
+                        <input type="number" id="vesselLOA" class="input-field" value="350" oninput="calculate()">
+                    </div>
+                    <div>
+                        <label for="daysAtDock" class="input-label">Days at Dock</label>
+                        <input type="number" id="daysAtDock" class="input-field" value="2" oninput="calculate()">
+                    </div>
+                     <div>
+                        <label for="storageDays" class="input-label">Storage Days (after 15 free)</label>
+                        <input type="number" id="storageDays" class="input-field" value="0" oninput="calculate()">
+                    </div>
+                    <div>
+                        <label for="craneHours" class="input-label">Crane Hours</label>
+                        <input type="number" id="craneHours" class="input-field" value="4" oninput="calculate()">
+                        <p class="help-text">2 hours minimum per crane.</p>
+                    </div>
+                    <div>
+                        <label for="numCranes" class="input-label">Number of Cranes</label>
+                        <input type="number" id="numCranes" class="input-field" value="1" oninput="calculate()">
+                    </div>
+                    <div>
+                        <label for="transporterDaysWeekday" class="input-label">Transporter Days (Weekday)</label>
+                        <input type="number" id="transporterDaysWeekday" class="input-field" value="2" oninput="calculate()">
+                    </div>
+                    <div>
+                        <label for="transporterDaysWeekend" class="input-label">Transporter Days (Weekend)</label>
+                        <input type="number" id="transporterDaysWeekend" class="input-field" value="0" oninput="calculate()">
+                    </div>
+                     <div>
+                        <label for="numTransporters" class="input-label">Number of Transporters</label>
+                        <input type="number" id="numTransporters" class="input-field" value="2" oninput="calculate()">
+                    </div>
+                    <div>
+                        <label for="weldingHours" class="input-label">Welding Hours</label>
+                        <input type="number" id="weldingHours" class="input-field" value="8" oninput="calculate()">
+                    </div>
+                    <div>
+                        <label for="hotWorkPermits" class="input-label">Hot Work Permits</label>
+                        <input type="number" id="hotWorkPermits" class="input-field" value="1" oninput="calculate()">
+                    </div>
+                    <div>
+                        <label for="thirdPartyCosts" class="input-label">Third-Party Costs (e.g., Lashing)</label>
+                        <input type="number" id="thirdPartyCosts" class="input-field" value="5000" oninput="calculate()">
+                        <p class="help-text">Enter base cost. 20% markup will be added.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculation Section -->
+            <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow-md">
+                <h2 class="section-title">Estimated Cost Breakdown</h2>
+
+                <div class="space-y-6">
+                    <!-- Calculated Inputs -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-gray-50 rounded-lg">
+                         <div>
+                            <label class="input-label">Total Weight (NT)</label>
+                            <div id="totalWeight" class="output-field"></div>
+                        </div>
+                        <div>
+                            <label class="input-label">Volume per Blade (CBM)</label>
+                            <div id="volumePerBlade" class="output-field"></div>
+                        </div>
+                        <div>
+                            <label class="input-label">Total Volume (CBM)</label>
+                            <div id="totalVolume" class="output-field"></div>
+                        </div>
+                    </div>
+
+                    <!-- Cost Sections -->
+                    <div class="space-y-2">
+                        <h3 class="font-semibold text-lg text-gray-700">1. Terminal & Stevedoring</h3>
+                        <div class="grid grid-cols-3 gap-x-4 items-center">
+                            <span class="col-span-2">Receive Blades from Truck</span>
+                            <div id="costReceive" class="output-field"></div>
+                            <span class="col-span-2">Transfer Blades to Underhook</span>
+                            <div id="costTransfer" class="output-field"></div>
+                            <span class="col-span-2">Load Blades onto Barge</span>
+                            <div id="costLoad" class="output-field"></div>
+                            <span class="col-span-2 font-bold">Subtotal</span>
+                            <div id="subtotalThc" class="output-field !bg-gray-200"></div>
+                            <span class="col-span-2">Fuel Surcharge (5%)</span>
+                            <div id="costFuel" class="output-field"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h3 class="font-semibold text-lg text-gray-700">2. On-Hire Equipment & Services</h3>
+                        <div class="grid grid-cols-3 gap-x-4 items-center">
+                            <span class="col-span-2">Shore Cranes</span>
+                            <div id="costCranes" class="output-field"></div>
+                            <span class="col-span-2">Transporters (Weekday)</span>
+                            <div id="costTransporterWd" class="output-field"></div>
+                            <span class="col-span-2">Transporters (Weekend)</span>
+                            <div id="costTransporterWe" class="output-field"></div>
+                            <span class="col-span-2">Welding & Helper</span>
+                            <div id="costWelding" class="output-field"></div>
+                            <span class="col-span-2">Hot Work Permits</span>
+                            <div id="costHotWork" class="output-field"></div>
+                             <span class="col-span-2">Third-Party Costs + 20% Markup</span>
+                            <div id="costThirdParty" class="output-field"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h3 class="font-semibold text-lg text-gray-700">3. Port Service Fees</h3>
+                        <div class="grid grid-cols-3 gap-x-4 items-center">
+                            <span class="col-span-2">Wharfage Charge</span>
+                             <div id="costWharfage" class="output-field"></div>
+                             <p class="col-span-3 help-text text-right" id="wharfageNote"></p>
+                            <span class="col-span-2">Dockage Charge</span>
+                            <div id="costDockage" class="output-field"></div>
+                            <p class="col-span-3 help-text text-right" id="dockageNote"></p>
+                            <span class="col-span-2">Port Security Fee (8.75% of Dockage)</span>
+                            <div id="costSecurity" class="output-field"></div>
+                            <span class="col-span-2">Storage Charge (after 15 free days)</span>
+                            <div id="costStorage" class="output-field"></div>
+                             <p class="col-span-3 help-text text-right" id="storageNote"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Grand Total -->
+                    <div class="pt-6 border-t-2 border-dashed">
+                        <div class="flex justify-between items-center bg-indigo-100 p-4 rounded-lg">
+                            <span class="text-2xl font-bold text-gray-800">ESTIMATED GRAND TOTAL</span>
+                            <span id="grandTotal" class="text-2xl font-bold text-indigo-600"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to format numbers as currency
+        const formatCurrency = (num) => {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 2
+            }).format(num);
+        };
+
+        // Main calculation function
+        function calculate() {
+            // --- Get all input values ---
+            const numBlades = parseFloat(document.getElementById('numBlades').value) || 0;
+            const weightPerBladeMT = parseFloat(document.getElementById('weightPerBlade').value) || 0;
+            const bladeL = parseFloat(document.getElementById('bladeL').value) || 0;
+            const bladeW = parseFloat(document.getElementById('bladeW').value) || 0;
+            const bladeH = parseFloat(document.getElementById('bladeH').value) || 0;
+            const vesselLOA = parseFloat(document.getElementById('vesselLOA').value) || 0;
+            const daysAtDock = parseFloat(document.getElementById('daysAtDock').value) || 0;
+            const storageDays = parseFloat(document.getElementById('storageDays').value) || 0;
+            const craneHours = parseFloat(document.getElementById('craneHours').value) || 0;
+            const numCranes = parseFloat(document.getElementById('numCranes').value) || 0;
+            const transporterDaysWd = parseFloat(document.getElementById('transporterDaysWeekday').value) || 0;
+            const transporterDaysWe = parseFloat(document.getElementById('transporterDaysWeekend').value) || 0;
+            const numTransporters = parseFloat(document.getElementById('numTransporters').value) || 0;
+            const weldingHours = parseFloat(document.getElementById('weldingHours').value) || 0;
+            const hotWorkPermits = parseFloat(document.getElementById('hotWorkPermits').value) || 0;
+            const thirdPartyCosts = parseFloat(document.getElementById('thirdPartyCosts').value) || 0;
+            
+            // --- Intermediate Calculations ---
+            const mtToNt = 1.10231;
+            const totalWeightNt = numBlades * weightPerBladeMT * mtToNt;
+            const volumePerBlade = bladeL * bladeW * bladeH;
+            const totalVolume = numBlades * volumePerBlade;
+
+            document.getElementById('totalWeight').textContent = totalWeightNt.toFixed(2);
+            document.getElementById('volumePerBlade').textContent = volumePerBlade.toFixed(2);
+            document.getElementById('totalVolume').textContent = totalVolume.toFixed(2);
+
+            // --- Cost Calculations ---
+            
+            // 1. Terminal & Stevedoring
+            const costReceive = numBlades * 510;
+            const costTransfer = numBlades * 510;
+            const costLoad = numBlades * 612;
+            const subtotalThc = costReceive + costTransfer + costLoad;
+            const costFuel = subtotalThc * 0.05;
+
+            document.getElementById('costReceive').textContent = formatCurrency(costReceive);
+            document.getElementById('costTransfer').textContent = formatCurrency(costTransfer);
+            document.getElementById('costLoad').textContent = formatCurrency(costLoad);
+            document.getElementById('subtotalThc').textContent = formatCurrency(subtotalThc);
+            document.getElementById('costFuel').textContent = formatCurrency(costFuel);
+
+            // 2. On-Hire Equipment
+            const actualCraneHours = Math.max(craneHours, numCranes * 2); // 2hr min per crane
+            const costCranes = actualCraneHours * numCranes * 575;
+            const costTransporterWd = transporterDaysWd * numTransporters * 3500;
+            const costTransporterWe = transporterDaysWe * numTransporters * 4200;
+            const costWelding = weldingHours * (100 + 75); // Welder + Helper
+            const costHotWork = hotWorkPermits * 290;
+            const costThirdParty = thirdPartyCosts * 1.20;
+
+            document.getElementById('costCranes').textContent = formatCurrency(costCranes);
+            document.getElementById('costTransporterWd').textContent = formatCurrency(costTransporterWd);
+            document.getElementById('costTransporterWe').textContent = formatCurrency(costTransporterWe);
+            document.getElementById('costWelding').textContent = formatCurrency(costWelding);
+            document.getElementById('costHotWork').textContent = formatCurrency(costHotWork);
+            document.getElementById('costThirdParty').textContent = formatCurrency(costThirdParty);
+
+            // 3. Port Fees
+            // Wharfage
+            const wharfageByWeight = totalWeightNt * 3.64;
+            const wharfageByMeasure = totalVolume * 1.98;
+            const costWharfage = Math.max(wharfageByWeight, wharfageByMeasure);
+            document.getElementById('costWharfage').textContent = formatCurrency(costWharfage);
+            document.getElementById('wharfageNote').textContent = `By Weight: ${formatCurrency(wharfageByWeight)}, By Measure: ${formatCurrency(wharfageByMeasure)}`;
+
+            // Dockage
+            let dockageRate = 0;
+            let dockageNote = "";
+            if (vesselLOA > 0 && vesselLOA <= 200) {
+                dockageRate = 515;
+                dockageNote = "$515.00 per Day";
+            } else if (vesselLOA <= 399) {
+                dockageRate = vesselLOA * 4.10;
+                dockageNote = `$4.10 per Ft: ${formatCurrency(dockageRate)}/day`;
+            } else if (vesselLOA <= 499) {
+                dockageRate = vesselLOA * 5.58;
+                dockageNote = `$5.58 per Ft: ${formatCurrency(dockageRate)}/day`;
+            } else if (vesselLOA <= 599) {
+                dockageRate = vesselLOA * 7.51;
+                dockageNote = `$7.51 per Ft: ${formatCurrency(dockageRate)}/day`;
+            } else if (vesselLOA >= 600) {
+                dockageRate = vesselLOA * 8.72;
+                dockageNote = `$8.72 per Ft: ${formatCurrency(dockageRate)}/day`;
+            }
+            const costDockage = dockageRate * daysAtDock;
+            document.getElementById('costDockage').textContent = formatCurrency(costDockage);
+            document.getElementById('dockageNote').textContent = dockageNote;
+
+            // Security
+            const costSecurity = costDockage * 0.0875;
+            document.getElementById('costSecurity').textContent = formatCurrency(costSecurity);
+
+            // Storage
+            const storageByWeight = totalWeightNt * storageDays * 0.74;
+            const storageByMeasure = totalVolume * storageDays * 0.0874;
+            const costStorage = Math.max(storageByWeight, storageByMeasure);
+            document.getElementById('costStorage').textContent = formatCurrency(costStorage);
+            document.getElementById('storageNote').textContent = storageDays > 0 ? `By Weight: ${formatCurrency(storageByWeight)}, By Measure: ${formatCurrency(storageByMeasure)}` : 'No charge (within 15 free days)';
+
+            // --- Grand Total ---
+            const grandTotal = subtotalThc + costFuel + costCranes + costTransporterWd + costTransporterWe + costWelding + costHotWork + costThirdParty + costWharfage + costDockage + costSecurity + costStorage;
+            document.getElementById('grandTotal').textContent = formatCurrency(grandTotal);
+        }
+
+        // Initial calculation on page load
+        window.onload = calculate;
+    </script>
+</body>
+</html>
